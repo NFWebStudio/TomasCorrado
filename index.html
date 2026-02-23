@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomás Corrado</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --violeta: #8a2be2;
+            --rojo: #ff4d4d;
+            --azul: #007bff;
+            --fondo: #050505;
+            --card-bg: #111111;
+            --texto-p: #a0a0a0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--fondo);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* --- NAVEGACIÓN MINIMALISTA --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 8%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(15px);
+            background: rgba(5, 5, 5, 0.7);
+        }
+
+        .logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.2rem;
+            letter-spacing: 1px;
+            background: linear-gradient(to right, var(--violeta), var(--rojo));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 30px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: 0.4s;
+            opacity: 0.7;
+        }
+
+        nav a:hover { opacity: 1; color: var(--azul); }
+
+        .btn-hablemos {
+            background: white;
+            color: black !important;
+            padding: 12px 28px;
+            border-radius: 2px; /* Rectangular para look minimal */
+            opacity: 1 !important;
+            font-weight: 900;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 0 8%;
+            background: radial-gradient(circle at 80% 20%, rgba(138, 43, 226, 0.1), transparent 40%),
+                        radial-gradient(circle at 10% 80%, rgba(0, 123, 255, 0.1), transparent 40%);
+        }
+
+        .hero h1 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(5rem, 15vw, 10rem);
+            line-height: 0.85;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            max-width: 500px;
+            color: var(--texto-p);
+            margin-bottom: 40px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero-btns .btn {
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-right: 20px;
+            transition: 0.4s;
+        }
+
+        .btn-proyectos { 
+            color: white;
+            border-bottom: 2px solid var(--rojo);
+            padding-bottom: 5px;
+        }
+        
+        .btn-whatsapp { 
+            color: var(--texto-p); 
+        }
+
+        .btn-proyectos:hover { border-color: var(--azul); color: var(--azul); }
+
+        /* --- SECCIONES GENERALES --- */
+        section { padding: 120px 8%; }
+        h2 { 
+            font-family: 'Bebas Neue', sans-serif; 
+            font-size: 4rem; 
+            margin-bottom: 60px;
+            letter-spacing: 2px;
+        }
+
+        /* --- PROYECTOS (GRID DINÁMICO) --- */
+        .grid-proyectos {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+        }
+
+        .video-card {
+            position: relative;
+            aspect-ratio: 16/9;
+            background: #000;
+            overflow: hidden;
+            border-radius: 4px;
+        }
+
+        .video-card img {
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            filter: grayscale(0.5);
+        }
+
+        .video-card:hover img {
+            transform: scale(1.1);
+            filter: grayscale(0);
+        }
+
+        .play-button {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 3rem;
+            color: white;
+            opacity: 0;
+            transition: 0.4s;
+            pointer-events: none;
+            text-shadow: 0 0 20px rgba(0,0,0,0.5);
+        }
+
+        .video-card:hover .play-button {
+            opacity: 1;
+        }
+
+        /* --- SERVICIOS (GLASSMORPHISM) --- */
+        .grid-servicios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .card-servicio {
+            padding: 50px;
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s;
+        }
+
+        .card-servicio:hover {
+            border-color: var(--violeta);
+            transform: translateY(-10px);
+        }
+
+        .card-servicio.popular {
+            border: 1px solid var(--rojo);
+            position: relative;
+        }
+
+        .card-servicio h3 { font-family: 'Bebas Neue'; font-size: 2.5rem; margin-bottom: 25px; }
+        .card-servicio ul { list-style: none; margin-bottom: 40px; color: var(--texto-p); font-size: 0.9rem;}
+        .card-servicio li { margin-bottom: 12px; }
+        .card-servicio .precio { font-weight: 900; font-size: 1.8rem; display: block; margin-bottom: 30px; }
+
+        .btn-order {
+            text-decoration: none;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            border: 1px solid white;
+            padding: 15px 30px;
+            display: inline-block;
+            transition: 0.4s;
+        }
+
+        .btn-order:hover { background: white; color: black; }
+
+        /* --- CONTACTO --- */
+        .contacto-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .contacto-link {
+            flex: 1;
+            min-width: 200px;
+            padding: 40px;
+            background: var(--card-bg);
+            text-decoration: none;
+            color: white;
+            font-family: 'Bebas Neue';
+            font-size: 1.5rem;
+            text-align: center;
+            transition: 0.4s;
+            border: 1px solid transparent;
+        }
+
+        .contacto-link:hover { border-color: var(--azul); color: var(--azul); }
+
+        footer {
+            padding: 50px 8%;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.7rem;
+            color: #444;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        @media (max-width: 768px) {
+            header { padding: 20px 5%; }
+            nav { display: none; } /* En móvil podrías hacer un menú hamburguesa */
+            .grid-proyectos { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">TOMAS.Corrado</div>
+        <nav>
+            <a href="#proyectos">Proyectos</a>
+            <a href="#servicios">Servicios</a>
+            <a href="#contacto">Contacto</a>
+            <a href="https://wa.me/5492215916964" class="btn-hablemos">Hablemos</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <p></p>
+        <h1>Editor<br><span style="color:var(--violeta)">AUDIO</span>VISUAL</h1>
+        <div class="hero-btns">
+            <a href="#proyectos" class="btn btn-proyectos">Ver proyectos</a>
+            <a href="https://wa.me/5492215916964" class="btn btn-whatsapp">Solicitar presupuesto</a>
+        </div>
+    </section>
+
+    <section id="proyectos">
+        <h2>Proyectos</h2>
+        <div class="grid-proyectos">
+            
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=P4m3rrGDmHM&t=29s" target="_blank">
+                    <img src="hq720.avif" alt="Miniatura de mi proyecto" style="width:100%; height:100%; object-fit:cover;">
+                    <div class="play-button">▶</div>
+                </a>
+            </div>
+
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=VIDEO_ID_2" target="_blank">
+                    <img src="https://img.youtube.com/vi/VIDEO_ID_2/maxresdefault.jpg" alt="Miniatura de mi proyecto" style="width:100%; height:100%; object-fit:cover;">
+                    <div class="play-button">▶</div>
+                </a>
+            </div>
+
+            <div class="video-card">
+                <a href="https://www.youtube.com/watch?v=VIDEO_ID_3" target="_blank">
+                    <img src="https://img.youtube.com/vi/VIDEO_ID_3/maxresdefault.jpg" alt="Miniatura de mi proyecto" style="width:100%; height:100%; object-fit:cover;">
+                    <div class="play-button">▶</div>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="servicios">
+        <h2>Servicios</h2>
+        <div class="grid-servicios">
+            
+            <div class="card-servicio">
+                <h3>Basico</h3>
+                <ul>
+                    <li> - </li>
+                    <li> - </li>
+                    <li> - </li>
+                    <li> - </li>
+                </ul>
+                <span class="precio">$ / video</span>
+                <a href="https://wa.me/5492215916964" class="btn-order">CONTRATAR</a>
+            </div>
+
+            <div class="card-servicio popular">
+                <div style="font-size: 0.6rem; letter-spacing: 2px; color: var(--rojo); margin-bottom: 10px; font-weight: 900;">MAS PEDIDO</div>
+                <h3>Avanzado</h3>
+                <ul>
+                    <li> - </li>
+                    <li> - </li>
+                    <li> - </li>
+                    <li> - </li>
+                    <li> - </li>
+                </ul>
+                <span class="precio">$ / video</span>
+                <a href="https://wa.me/5492215916964" class="btn-order" style="background: white; color: black;">CONTRATAR</a>
+            </div>
+
+            <div class="card-servicio">
+                <h3>Personalizado</h3>
+                <ul>
+                    <li> - </li>
+                    <li> - </li>
+                    <li> - </li>
+                </ul>
+                <span class="precio">$ / video</span>
+                <a href="https://wa.me/5492215916964" class="btn-order">CONTRATAR</a>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2>CONTACTO</h2>
+        <div class="contacto-container">
+            <a href="mailto:tu@email.com" class="contacto-link" style="color: #ff4d4d;">EMAIL</a>
+            <a href="https://www.instagram.com/ttomascorrado__/" class="contacto-link" style="color: #ff4d4d;">INSTAGRAM</a>
+            <a href="https://www.youtube.com/@TotiCorrado" class="contacto-link" style="color: #ff4d4d;">YOUTUBE</a>
+            <a href="https://wa.me/5492215916964" class="contacto-link" style="color: #ff4d4d;">WHATSAPP</a>
+        </div>
+    </section>
+
+    <footer>
+        <div>© 2026 Tomas Corrado</div>
+        <div>DISPONIBLE PARA NUEVOS PROYECTOS</div>
+    </footer>
+
+</body>
+</html>
